@@ -338,6 +338,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,6vw,2.1rem)
 .pill-half{background:transparent;color:var(--ink-soft);border-color:var(--line)}
 .start{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.55rem}
 .start>p{margin:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .start-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:100%;min-height:2.5rem}
 .stip{width:100%;max-width:46rem;margin:0 auto .8rem;padding:.8rem 1rem;border-radius:1rem;background:var(--surface);border:2px solid var(--buoy);text-align:left;font-size:var(--fs-0)}
 .stip p{margin:0 0 .6rem}.stip-k{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}.stip-k .btn{min-height:2.75rem}
@@ -420,7 +421,7 @@ body[data-deep] .start .link{color:var(--on-band)}
   /* Balk met logo blijft bovenaan in de stroom; de rest staat in het midden, maar schuift nooit onder de balk. */
   .start{flex:1;justify-content:flex-start;position:relative}
   .start-bar{position:static}
-  .start>.start-bar+*{margin-top:auto}
+  .start>.start-bar+*,.start>.start-bar+.sr-only+*{margin-top:auto}
   .start>:last-child{margin-bottom:auto}
   .modes{flex:1 1 auto;grid-auto-rows:1fr;max-height:40rem}
   .mode{justify-content:center}
@@ -1291,7 +1292,7 @@ function meter(st){return '<span class="meter" aria-hidden="true"><span style="w
 
 /* ---------- Startpagina: kies een thema ---------- */
 function start(){
-  stage.innerHTML='<div class="start"><div class="start-bar">'+logoKlein()+fsBtn()+'</div><h1 class="start-h start-big">Kies een thema</h1>'
+  stage.innerHTML='<div class="start"><div class="start-bar">'+logoKlein()+fsBtn()+'</div><h1 class="sr-only">Taalwoorden: kies een thema</h1>'
    +(inSmallFrame()?'<p class="note">Is het beeld klein? Tik rechtsboven op Volledig scherm.</p>':'')
    +samsungTip()
    +'<div class="themes'+(aantalOpen()<=3?' themes-few':'')+(aantalOpen()>6?' themes-many':'')+'">'+BLOCKS.filter(function(b){return (!ACTIEF||ACTIEF.split(":")[0]===b.id)&&blkOpen(b.id);}).map(function(b){
