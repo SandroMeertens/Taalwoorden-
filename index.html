@@ -284,10 +284,10 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,6vw,2.1rem)
 .card{width:100%;min-height:15rem;border-radius:1.4rem;border:3px solid var(--river);padding:1.5rem 1.25rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;text-align:center;animation:turn .28s ease}
 .card-front{background:var(--river);color:var(--on-river)}
 .card-back{background:var(--bg);color:var(--ink)}
-.card-lab{font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;opacity:.85}
+.card-lab{font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
 .card-main{font-family:var(--display);font-weight:800;font-size:var(--fs-4);line-height:1.1;text-wrap:balance;overflow-wrap:anywhere}
 .card-long{font-size:var(--fs-3);font-weight:600;line-height:1.25}
-.card-hint{font-size:var(--fs-0);opacity:.85}
+.card-hint{font-size:var(--fs-0)}
 @keyframes turn{from{transform:rotateX(70deg);opacity:.3}to{transform:none;opacity:1}}
 
 .cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:.6rem .75rem;align-items:start}
@@ -454,13 +454,13 @@ body[data-deep] .start .link{color:var(--on-band)}
 .race[data-seat="opp"] .rp-b{transform:rotate(180deg)}
 .rp{background:var(--surface);border:1px solid var(--line);border-radius:1.1rem;padding:.7rem .8rem;display:flex;flex-direction:column;gap:.45rem;min-height:0;min-width:0;overflow:auto}
 .rp-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.2rem .8rem}
-.rp-name{background:var(--boat);color:var(--boat-ink);font-weight:700;font-size:var(--fs-0);padding:.15rem .7rem;border-radius:999px}
-.rp-score{font-family:var(--display);font-weight:800;font-size:var(--fs-2);font-variant-numeric:tabular-nums}
-.rp-lead{flex:1 1 8rem;min-width:0;color:var(--ink-soft);font-size:var(--fs-0)}
-.rp-q{margin:0;font-family:var(--display);font-weight:800;font-size:1.7rem;line-height:1.15;overflow-wrap:break-word}
-.rp-q-long{font-size:1.2rem;font-weight:600;line-height:1.35}
+.rp-name{background:var(--boat);color:var(--boat-ink);font-weight:700;font-size:calc(var(--fs-0)*var(--k,1));padding:.15rem .7rem;border-radius:999px}
+.rp-score{font-family:var(--display);font-weight:800;font-size:calc(var(--fs-2)*var(--k,1));font-variant-numeric:tabular-nums}
+.rp-lead{flex:1 1 8rem;min-width:0;color:var(--ink-soft);font-size:calc(var(--fs-0)*var(--k,1))}
+.rp-q{margin:0;font-family:var(--display);font-weight:800;font-size:calc(1.7rem*var(--k,1));line-height:1.15;overflow-wrap:break-word}
+.rp-q-long{font-size:calc(1.2rem*var(--k,1));font-weight:600;line-height:1.35}
 .rp-opts{flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:minmax(4.2rem,auto);gap:8px}
-.ro{border:2px solid var(--line);border-radius:.9rem;background:var(--bg);padding:.5rem .7rem;text-align:left;font-size:1rem;line-height:1.3;overflow-wrap:break-word;hyphens:auto;transition:opacity .2s;color:var(--ink)}
+.ro{border:2px solid var(--line);border-radius:.9rem;background:var(--bg);padding:.5rem .7rem;text-align:left;font-size:calc(1rem*var(--k,1));line-height:1.3;overflow-wrap:break-word;hyphens:auto;transition:opacity .2s;color:var(--ink)}
 .ro:disabled{color:var(--ink);opacity:.55}
 .race:not(.race-open) .ro{opacity:.5}
 .rp-out .ro{opacity:.5}
@@ -469,7 +469,7 @@ body[data-deep] .start .link{color:var(--on-band)}
 .ro-bad,.rp-out .ro-bad{border-color:var(--bad);background:var(--bad-bg);opacity:1}
 .ro-bad::after{content:" ✗";color:var(--bad);font-weight:700}
 .ro-good:disabled,.ro-bad:disabled{opacity:1}
-.rp-msg{margin:0;min-height:1.5em;font-weight:700;font-size:var(--fs-0)}
+.rp-msg{margin:0;min-height:1.5em;font-weight:700;font-size:calc(var(--fs-0)*var(--k,1))}
 .race-svg{flex:1;min-width:0;display:block;height:auto;max-height:15vh}
 .rboat{transition:transform .6s ease}
 .rstop{border:2px solid var(--band-line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.3rem .8rem;font-size:var(--fs-0);font-weight:700;min-height:2.5rem;white-space:nowrap}
@@ -481,26 +481,31 @@ body[data-deep] .start .link{color:var(--on-band)}
   .race[data-seat="side"]{grid-template:"mid" auto "a" minmax(0,1fr) "b" minmax(0,1fr) / minmax(0,1fr)}
   .rp{padding:.5rem .6rem;gap:.3rem}
   .rp-opts{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(2.3rem,auto);gap:5px}
-  .ro{font-size:.88rem;padding:.3rem .6rem;line-height:1.25}
-  .rp-q{font-size:1.25rem}
-  .rp-q-long{font-size:1rem}
+  .ro{font-size:calc(.88rem*var(--k,1));padding:.3rem .6rem;line-height:1.25}
+  .rp-q{font-size:calc(1.25rem*var(--k,1))}
+  .rp-q-long{font-size:calc(1rem*var(--k,1))}
   .rp-lead{order:3;flex-basis:100%}
 }
 @media all{
   .race-svg{max-height:11vh}
   .rp{gap:.35rem;padding:.5rem .8rem}
   .rp-opts{grid-auto-rows:minmax(3.1rem,auto)}
-  .rp-q{font-size:1.5rem}
-  .rp-q-long{font-size:1.1rem;line-height:1.3}
+  .rp-q{font-size:calc(1.5rem*var(--k,1))}
+  .rp-q-long{font-size:calc(1.1rem*var(--k,1));line-height:1.3}
+}
+/* Race op iPad en digibord: de antwoorden vullen het vak. De letters groeien mee (--k, zie rPas). */
+@media (min-width:760px) and (min-height:600px){
+  .rp-opts{flex:1 0 auto;grid-auto-rows:minmax(3.4rem,1fr);max-height:max(26rem,56vh)}
+  .race[data-seat="opp"] .rp-opts{flex-shrink:1}
 }
 @media (prefers-reduced-motion:reduce){ .card,.tile-bad,.stamp,.hop .tok-in{animation:none} #boat,.mode,.duo,.rboat,.ro{transition:none} }
 /* ---------- Donkere weergave: eigen kleuren die bij elk thema passen (telefoon of tablet op 'donker'). ---------- */
 @media (prefers-color-scheme:dark){
   :root{--bg:#101A1B;--surface:#1B282A;--ink:#E9F0F1;--ink-soft:#B7C9CC;--line:#33494C;--river:#45D4ED;--river-pale:#214045;--bank:#25393C;--on-river:#0E191B;--band:#1B373C;--on-band:#ECF2F3;--band-soft:#B6CACE;--band-line:rgba(255,255,255,.18);--rt-bank:#385B61;--rt-todo:#444E50;--rt-done:#45D4ED;--rt-goal:#45D4ED;--tk-ink:#D6DFE1;--good:#6FD89B;--good-bg:#14321F;--bad:#FF9283;--bad-bg:#3B1915;color-scheme:dark;--m-flash:#F8A26D;--m-flash-bg:#4C2D1A;--m-match:#7BB5EA;--m-match-bg:#1E3448;--m-fill:#9882E3;--m-fill-bg:#292145;--m-quiz:#E184A7;--m-quiz-bg:#44222F;--m-type:#71F4E3;--m-type-bg:#1B4B45;--m-test:#A8B1BD;--m-test-bg:#2F3237}
-  [data-blk="culturen"]{--bg:#121419;--surface:#1D2028;--ink:#EAECF0;--ink-soft:#BBBEC9;--line:#373B48;--river:#6882D4;--river-pale:#272D3F;--bank:#292C38;--on-river:#101219;--band:#202636;--on-band:#EDEEF2;--band-soft:#BABECA;--band-line:rgba(255,255,255,.18);--rt-bank:#3E455B;--rt-todo:#46484E;--rt-done:#6882D4;--rt-goal:#6882D4;--tk-ink:#D7D9DF}
+  [data-blk="culturen"]{--bg:#121419;--surface:#1D2028;--ink:#EAECF0;--ink-soft:#BBBEC9;--line:#373B48;--river:#869CE2;--river-pale:#272D3F;--bank:#292C38;--on-river:#101219;--band:#202636;--on-band:#EDEEF2;--band-soft:#BABECA;--band-line:rgba(255,255,255,.18);--rt-bank:#3E455B;--rt-todo:#46484E;--rt-done:#869CE2;--rt-goal:#869CE2;--tk-ink:#D7D9DF}
   [data-blk="virussen"]{--bg:#121A15;--surface:#1D2822;--ink:#EAF0ED;--ink-soft:#BACAC1;--line:#37493F;--river:#5BD794;--river-pale:#264032;--bank:#283930;--on-river:#101914;--band:#1F372A;--on-band:#EDF2F0;--band-soft:#B9CBC1;--band-line:rgba(255,255,255,.18);--rt-bank:#3D5C4B;--rt-todo:#464E4A;--rt-done:#5BD794;--rt-goal:#5BD794;--tk-ink:#D7DFDB}
   [data-blk="helden"]{--bg:#1A1211;--surface:#291E1C;--ink:#F1EBE9;--ink-soft:#CBBCB9;--line:#4B3835;--river:#E3674F;--river-pale:#432823;--bank:#3A2A26;--on-river:#1A110F;--band:#3A221D;--on-band:#F3EEED;--band-soft:#CCBBB7;--band-line:rgba(255,255,255,.18);--rt-bank:#5F403A;--rt-todo:#4F4645;--rt-done:#E3674F;--rt-goal:#E3674F;--tk-ink:#E0D8D6}
-  [data-blk="horen"]{--bg:#141219;--surface:#201E27;--ink:#ECEAF0;--ink-soft:#BFBBC9;--line:#3C3848;--river:#8C72D4;--river-pale:#2D273F;--bank:#2D2938;--on-river:#121019;--band:#262136;--on-band:#EFEDF2;--band-soft:#BEBACA;--band-line:rgba(255,255,255,.18);--rt-bank:#463F5A;--rt-todo:#48464E;--rt-done:#8C72D4;--rt-goal:#8C72D4;--tk-ink:#DAD8DF}
+  [data-blk="horen"]{--bg:#141219;--surface:#201E27;--ink:#ECEAF0;--ink-soft:#BFBBC9;--line:#3C3848;--river:#A792E8;--river-pale:#2D273F;--bank:#2D2938;--on-river:#121019;--band:#262136;--on-band:#EFEDF2;--band-soft:#BEBACA;--band-line:rgba(255,255,255,.18);--rt-bank:#463F5A;--rt-todo:#48464E;--rt-done:#A792E8;--rt-goal:#A792E8;--tk-ink:#DAD8DF}
   [data-blk="media"]{--bg:#11151A;--surface:#1C2129;--ink:#E9ECF1;--ink-soft:#B9C0CB;--line:#353D4B;--river:#5089E2;--river-pale:#233043;--bank:#272E3A;--on-river:#0F131A;--band:#1D283A;--on-band:#EDEFF3;--band-soft:#B7C0CC;--band-line:rgba(255,255,255,.18);--rt-bank:#3A485F;--rt-todo:#45494F;--rt-done:#5089E2;--rt-goal:#5089E2;--tk-ink:#D6DAE0}
   [data-blk="schrijven"]{--bg:#1B1610;--surface:#2A231B;--ink:#F1EDE9;--ink-soft:#CCC2B8;--line:#4C4034;--river:#EA9D48;--river-pale:#443422;--bank:#3B3126;--on-river:#1B150E;--band:#3B2C1C;--on-band:#F3F0EC;--band-soft:#CDC2B6;--band-line:rgba(255,255,255,.18);--rt-bank:#614D38;--rt-todo:#504A44;--rt-done:#EA9D48;--rt-goal:#EA9D48;--tk-ink:#E1DCD6}
   [data-blk="snelheid"]{--bg:#1C1410;--surface:#2B201A;--ink:#F2ECE9;--ink-soft:#CDBFB6;--line:#4E3C32;--river:#F6823C;--river-pale:#472E1F;--bank:#3D2D24;--on-river:#1B130D;--band:#3D2719;--on-band:#F4EFEC;--band-soft:#CFBEB5;--band-line:rgba(255,255,255,.18);--rt-bank:#644735;--rt-todo:#504844;--rt-done:#F6823C;--rt-goal:#F6823C;--tk-ink:#E1DAD5}
@@ -564,7 +569,7 @@ var BLOCKS=[
 ["de stuwdam","een dam in een rivier die is aangelegd om de waterstand te verhogen","n",1,"Achter ___ van beton wordt het water van de rivier tegengehouden.","Ingenieurs bouwden ___ dwars door het dal om stroom op te wekken met het water.","Als de sluizen in ___ opengaan, stroomt het water met grote kracht naar beneden."],
 ["het stuwmeer","een meer dat ontstaat als het water in een rivier wordt tegengehouden door een dam","n",1,"Door de dam liep het dal vol water; nu kun je op ___ varen en surfen.","Achter de dam is ___ ontstaan, waar vroeger een dorp in het dal lag.","In droge tijden zakt het water in ___, en zie je de oude oevers weer."],
 ["subtropisch","tussen de tropen en de gematigde luchtstreken in","a",1,"In Zuid-Spanje is het klimaat ___: de zomers zijn er heet en de winters zacht.","Het weer in Griekenland noem je ___: warmer dan bij ons, maar niet zo heet als in de tropen.","Rond de Middellandse Zee is het klimaat ___, daarom zijn de winters er zacht."],
-["uitmonden in","eindigen in (van een rivier)","v",1,"Bij Hoek van Holland zie je de Nieuwe Waterweg ___ de Noordzee.","Elke rivier zal uiteindelijk ___ een zee, een meer of een andere rivier.","De Donau stroomt door tien landen om ten slotte te ___ de Zwarte Zee."],
+["uitmonden in","eindigen in (van een rivier)","v",1,"Bij Hoek van Holland zie je de Nieuwe Waterweg ___ de Noordzee.","Elke rivier zal uiteindelijk ___ een zee, een meer of een andere rivier.","De Donau stroomt door tien landen en zal ten slotte ___ de Zwarte Zee."],
 ["veronderstellen","aannemen dat iets waar is","v",1,"Omdat het water bruin is, kun je ___ dat de rivier veel modder meeneemt.","Als de straat nat is, mag je ___ dat het geregend heeft.","De onderzoekers ___ dat de rivier vroeger een andere loop had."],
 ["vruchtbaar","waar veel kan groeien","a",1,"De klei langs de rivier is heel ___; de gewassen groeien er goed.","Na elke overstroming bleef er slib achter, en dat maakte de grond ___.","Langs de Nijl was het land ___, terwijl verderop alleen woestijn lag."],
 ["zich een weg banen","een doorgang voor jezelf maken","v",1,"Het water moest ___ tussen de grote rotsblokken door.","Door het dichte riet moest de kanoër ___ naar de oever.","Na de aardverschuiving moest de rivier ___ door het puin."],
@@ -654,37 +659,37 @@ var BLOCKS=[
 ["bacterieel", "dat wat met bacteriën te maken heeft", "a", 1, "De ontsteking was ___, dus Sem kreeg antibiotica van de dokter.", "Is een infectie ___, dan kan de huisarts een antibioticakuur voorschrijven.", "Keelpijn is soms ___ en soms komt het door een virus."],
 ["cruciaal", "zeer belangrijk; beslissend", "a", 1, "Handen wassen is ___ als je wilt voorkomen dat ziektekiemen zich verspreiden.", "De laatste minuut van de finale was ___: wie dan scoorde, won de beker.", "Voor een goede proef is het ___ dat je alles precies opschrijft."],
 ["desalniettemin", "toch; ondanks alles", "a", 1, "Lotte had koorts; ___ wilde ze per se naar het schoolreisje.", "De proef mislukte drie keer; ___ gaf de onderzoeker niet op.", "Het regende hard; ___ gingen we met de hele klas naar buiten."],
-["de immuniteit", "de weerstand; een bepaalde ziekte niet kunnen krijgen", "n", 1, "Na de waterpokken heb je ___ tegen die ziekte: je krijgt ze niet nog een keer.", "Door de prik bouw je ___ op tegen mazelen.", "Onderzoekers meten hoe lang ___ na een vaccin blijft werken."],
+["de immuniteit", "de weerstand; een bepaalde ziekte niet kunnen krijgen", "n", 1, "Na de waterpokken zorgt ___ ervoor dat je die ziekte niet nog een keer krijgt.", "Door de prik bouw je ___ op tegen mazelen.", "Onderzoekers meten hoe lang ___ na een vaccin blijft werken."],
 ["immuun", "niet vatbaar voor een bepaalde ziekte", "a", 1, "Omdat Noor de mazelen al heeft gehad, is ze er nu ___ voor.", "Wie ingeënt is tegen polio, is ___ voor die ziekte.", "Mijn broertje lijkt wel ___ voor verkoudheid: hij is nooit snotterig."],
 ["het immuunsysteem", "afweersysteem van het lichaam dat beschermt tegen ziekte", "n", 1, "Witte bloedcellen zijn de soldaten van ___: ze vallen indringers aan.", "Als je goed slaapt en gezond eet, blijft ___ sterk.", "Koorts is een teken dat ___ hard aan het werk is tegen een infectie."],
 ["inenten", "vaccineren; een stof in het lichaam spuiten waarmee bescherming tegen een bacterie of virus wordt opgebouwd", "v", 1, "Voor de reis naar Afrika moest Daan zich laten ___ tegen gele koorts.", "Op het consultatiebureau gaat de verpleegkundige de baby ___ tegen kinkhoest.", "De dierenarts kwam de kalfjes ___ zodat ze niet ziek zouden worden."],
 ["de kop opsteken", "tevoorschijn komen", "v", 1, "Elke winter zie je de griep weer ___ in de klas.", "Als je de keuken niet schoonhoudt, kan schimmel ___.", "Na een paar warme dagen zag de boer de ziekte in zijn aardappels ___."],
 ["legio", "ontzettend veel", "a", 1, "Op een vieze telefoon zitten ___ bacteriën.", "Er zijn ___ manieren om je weerstand te verbeteren.", "In het museum zag je ___ oude potjes met medicijnen."],
-["de microbe", "de ziektekiem; wezentje dat te klein is om met het blote oog te kunnen zien", "n", 1, "Je ziet ___ alleen met een microscoop, zo klein is hij.", "Antoni van Leeuwenhoek was de eerste die ___ door zijn lens zag bewegen.", "Een druppel slootwater lijkt schoon, maar onder het glas zwemt er ___ in."],
+["de microbe", "de ziektekiem; wezentje dat te klein is om met het blote oog te kunnen zien", "n", 1, "Je ziet ___ alleen met een microscoop, zo klein is hij.", "Antoni van Leeuwenhoek was de eerste die ___ door zijn lens zag bewegen.", "Een druppel slootwater lijkt schoon, maar door de microscoop zie je ___ zwemmen."],
 ["migreren", "zich verplaatsen", "v", 1, "Elk najaar zie je zwaluwen naar het warme zuiden ___.", "Sommige virussen kunnen van dieren naar mensen ___.", "Vroeger moesten veel families ___ om werk te vinden in een ander land."],
 ["de strijd aangaan", "ergens tegen vechten", "v", 1, "Het lichaam gaat met witte bloedcellen ___ tegen de indringers.", "Artsen over de hele wereld willen ___ met malaria.", "De brandweer moest ___ met het vuur dat zich snel verspreidde."],
-["vaccineren", "inenten; een stof in het lichaam spuiten waarmee bescherming tegen een bacterie of virus wordt opgebouwd", "v", 1, "De GGD gaat alle kinderen van negen jaar ___ tegen DTP en BMR.", "Door op tijd te ___ verdween de ziekte pokken helemaal van de wereld.", "De arts wil de oudere mensen in het najaar ___ tegen de griep."],
+["vaccineren", "inenten; een stof in het lichaam spuiten waarmee bescherming tegen een bacterie of virus wordt opgebouwd", "v", 1, "De GGD gaat elk jaar veel kinderen ___ tegen ziektes als mazelen en polio.", "Door op tijd te ___ verdween de ziekte pokken helemaal van de wereld.", "De arts wil de oudere mensen in het najaar ___ tegen de griep."],
 ["viraal", "dat wat met virussen te maken heeft", "a", 1, "Een verkoudheid is ___: antibiotica helpen er niet tegen.", "De dokter dacht dat de longontsteking ___ was en niet door bacteriën kwam.", "De ziekte mazelen is ___: hij wordt veroorzaakt door een virus."],
 ["het virus", "piepkleine microbe die een ziekte kan verwekken; kan zichzelf niet vermenigvuldigen", "n", 1, "Als je niest, verspreid je ___ van de griep via kleine druppeltjes.", "Zonder een cel om in te kruipen kan ___ zich niet vermenigvuldigen.", "Tegen ___ van de waterpokken bestaat gelukkig een vaccin."],
-["de voorzorgsmaatregel", "een handeling die je doet om te voorkomen dat je ziek wordt", "n", 1, "Een mondkapje dragen in het ziekenhuis is ___ om besmetting te voorkomen.", "Als ___ desinfecteert de kok elke ochtend het aanrecht.", "Hoesten in je elleboog is ___ die iedereen kan nemen tegen verspreiding van ziekte."],
+["de voorzorgsmaatregel", "een handeling die je doet om te voorkomen dat je ziek wordt", "n", 1, "Een mondkapje dragen in het ziekenhuis is ___ om besmetting te voorkomen.", "Elke ochtend het aanrecht schoonmaken is ___ die de kok nooit overslaat.", "Hoesten in je elleboog is ___ die iedereen kan nemen tegen verspreiding van ziekte."],
 ["zich vermenigvuldigen", "meer worden; in aantal toenemen", "v", 1, "In warme melk kunnen bacteriën ___: na een paar uur zijn het er miljoenen.", "Een virus kan alleen in een cel ___.", "Konijnen kunnen in korte tijd ___ als er genoeg voedsel is."],
 ["zich voortplanten", "reproduceren; voor nakomelingen zorgen", "v", 1, "Zalmen zwemmen de rivier op, want daar willen ze ___.", "Planten kunnen ___ met zaadjes die de wind meeneemt.", "In het voorjaar gaan de meeste vogels ___: ze bouwen een nest en leggen eieren."],
 ["de ziektekiem", "microbe waar je ziek van wordt", "n", 1, "Door je handen te wassen spoel je ___ weg voordat hij in je mond komt.", "De verpleegkundige ontsmette de wond, zodat ___ geen kans kreeg.", "Via een niesbui kan ___ zich in de klas verspreiden."],
 ["afweren", "tegenhouden; op afstand houden", "v", 2, "Met een goed werkend immuunsysteem kan je lichaam de meeste virussen ___.", "De keeper wist elke bal ___ en hield zo zijn doel schoon.", "Met een muggennet kun je de muggen ___ terwijl je slaapt."],
-["de antibiotica", "het medicijn; pillen die helpen tegen bacteriële infecties", "n", 2, "Je moet ___ helemaal opmaken, ook als je je al beter voelt.", "Tegen een virus helpt ___ niet; dat werkt alleen tegen bacteriën.", "De huisarts schreef ___ voor tegen de ontstoken blaas."],
+["de antibiotica", "het medicijn; pillen die helpen tegen bacteriële infecties", "n", 2, "Je moet ___ helemaal opmaken, ook als je je al beter voelt.", "Tegen een virus helpen ___ niet; die werken alleen tegen bacteriën.", "De huisarts schreef ___ voor tegen de ontstoken blaas."],
 ["bijdragen aan", "meehelpen", "v", 2, "Elke leerling kan ___ een schone klas door zijn afval op te ruimen.", "Genoeg slapen kan ___ een sterke weerstand.", "Met de flessenactie wil de school ___ het goede doel."],
-["conserveren", "bewaren; manier om voedsel langer houdbaar te maken", "v", 2, "Vroeger gebruikten mensen zout om vis te ___ voor de winter.", "Door groente in te vriezen kun je haar maandenlang ___.", "Oma wilde de kersen ___ in potten met suikerwater."],
+["conserveren", "bewaren; manier om voedsel langer houdbaar te maken", "v", 2, "Vroeger gebruikten mensen zout om vis te ___ voor de winter.", "Door groente in te vriezen kun je die maandenlang ___.", "Oma wilde de kersen ___ in potten met suikerwater."],
 ["constant", "de hele tijd; continu", "a", 2, "In de koelkast blijft de temperatuur ___ rond de vier graden.", "Je hart klopt ___, dag en nacht, zonder ooit te stoppen.", "De zieke jongen moest ___ hoesten en kon daardoor niet slapen."],
 ["constateren", "vaststellen; zien dat het zo is", "v", 2, "Na het bloedonderzoek kon de arts ___ dat het een bacteriële infectie was.", "De juf moest ___ dat er weer drie kinderen ziek thuis zaten.", "Onder de microscoop kon de laborant ___ dat er schimmel in het brood zat."],
-["de darmflora", "de bacteriën die in je darmen leven", "n", 2, "Miljarden goede bacteriën vormen samen ___ in je buik.", "Door vezelrijk eten blijft ___ gezond en heb je minder buikpijn.", "Antibiotica kan ook de goede bacteriën van ___ doden."],
-["eencellig", "iets wat uit één cel bestaat", "a", 2, "Een bacterie is ___: het hele diertje is maar één cel groot.", "Het pantoffeldiertje is een ___ wezentje dat in slootwater leeft.", "Mensen bestaan uit miljarden cellen, maar gist is ___."],
+["de darmflora", "de bacteriën die in je darmen leven", "n", 2, "Miljarden goede bacteriën vormen samen ___ in je buik.", "Door vezelrijk eten blijft ___ gezond en heb je minder buikpijn.", "Antibiotica kunnen ook de goede bacteriën van ___ doden."],
+["eencellig", "iets wat uit één cel bestaat", "a", 2, "Een bacterie is ___: het hele wezentje is maar één cel groot.", "Het pantoffeldiertje is een ___ wezentje dat in slootwater leeft.", "Mensen bestaan uit miljarden cellen, maar gist is ___."],
 ["het eiwit", "proteïne; bouwstof voor lichaamscellen", "n", 2, "Je spieren groeien door ___ dat in vlees, bonen en eieren zit.", "Je lichaam gebruikt ___ uit je eten om nieuwe cellen te bouwen.", "Antistoffen in je bloed zijn gemaakt van ___."],
 ["de fermentatie", "het proces van fermenteren", "n", 2, "Bij ___ veranderen gist en bacteriën de suiker in melk tot yoghurt.", "Door ___ wordt witte kool na een paar weken zuurkool.", "De bubbels in brooddeeg ontstaan tijdens ___ door gist."],
 ["fermenteren", "veranderen van de zuurgraad, smaak, geur of houdbaarheid van een product door microben", "v", 2, "In Korea laten ze kool in potten ___ tot kimchi.", "Melk gaat ___ als je er goede bacteriën aan toevoegt; zo maak je yoghurt.", "Cacaobonen moeten eerst een week ___ voordat je er chocolade van kunt maken."],
 ["incidenteel", "af en toe", "a", 2, "Bij ons op school komt hoofdluis ___ voor, gelukkig niet vaak.", "De bus is meestal op tijd en maar ___ te laat.", "Die ziekte zie je in Nederland alleen nog ___, bij een enkel kind."],
 ["op natuurlijke wijze", "natuurlijk; zonder hulp van buitenaf", "a", 2, "Je lichaam geneest een kleine schaafwond ___, zonder medicijnen.", "In het bos verdwijnen afgevallen bladeren ___ doordat bacteriën ze afbreken.", "Na de waterpokken heb je ___ weerstand opgebouwd, zonder prik."],
-["de overhand krijgen", "gaan overheersen", "v", 2, "Als je te weinig slaapt, kunnen de ziektekiemen ___ in je lichaam.", "In de tweede helft leek de thuisclub ___ en scoorden ze twee keer.", "Wie niet poetst, ziet slechte bacteriën ___ in zijn mond."],
-["pasteuriseren", "verhitten van voedsel tot minstens 72 graden om ziektekiemen te verminderen", "v", 2, "De fabriek moet de melk ___ voordat hij in de winkel mag liggen.", "Louis Pasteur bedacht dat je wijn kon ___ zodat hij niet bederft.", "Door sap kort te ___ blijft het smaak houden en gaan de meeste kiemen dood."],
+["de overhand krijgen", "gaan overheersen", "v", 2, "Als je te weinig slaapt, kunnen de ziektekiemen ___ in je lichaam.", "In de tweede helft zag je de thuisclub ___: ze scoorden twee keer.", "Wie niet poetst, ziet slechte bacteriën ___ in zijn mond."],
+["pasteuriseren", "verhitten van voedsel tot minstens 72 graden om ziektekiemen te verminderen", "v", 2, "De fabriek moet de melk ___ voordat hij in de winkel mag liggen.", "Louis Pasteur bedacht dat je wijn kon ___ zodat hij niet bederft.", "Door sap kort te ___ gaan de meeste kiemen dood, terwijl de smaak goed blijft."],
 ["resistent", "bestand zijn tegen; weerstand hebben", "a", 2, "Sommige bacteriën zijn ___ geworden: antibiotica doen hun niets meer.", "Deze appelsoort is ___ tegen schimmel en blijft daardoor gezond.", "Omdat het onkruid ___ was, hielp het spuiten niet meer."],
 ["steriliseren", "verhitten van voedsel of voorwerpen tot minstens 100 graden om ziektekiemen te doden", "v", 2, "In het ziekenhuis moet de verpleegkundige de scharen ___ zodat alle kiemen dood zijn.", "Voor je zelf jam maakt, moet je de potjes in kokend water ___.", "Ouders van een baby moeten de flesjes vaak ___."],
 ["het symptoom", "een verschijnsel horend bij een bepaalde ziekte", "n", 2, "Koorts is ___ dat je bij griep vaak ziet.", "Rode vlekjes op je huid zijn ___ van de mazelen.", "Hoofdpijn was ___ dat Tim als eerste merkte, daarna kwam de keelpijn."],
@@ -707,7 +712,7 @@ var BLOCKS=[
 ["de drijfveer", "iets dat je ertoe aanzet om iets te doen, motief", "n", 1, "Haar zieke zusje was ___ om dokter te worden.", "Wat is ___ van iemand die elke dag zwerfafval opruimt?", "Geld was niet ___ van de uitvinder; hij wilde mensen helpen."],
 ["een lintje verdienen", "iets bijzonders doen voor de samenleving", "v", 1, "Na vijftig jaar vrijwilligerswerk in het verzorgingshuis zou oma wel ___.", "Iemand die zoveel mensen uit het water heeft gered, moet ___.", "Volgens de buurt zou de vrouw van de voedselbank echt ___."],
 ["heroïsch", "erg dapper en moedig, als een held", "a", 1, "De redding van de hond uit het ijskoude water was echt ___.", "Wat de piloot deed was ___: hij landde het brandende vliegtuig veilig.", "Het was een ___ gevecht: de kleine ploeg hield de grote favoriet tegen."],
-["in de waagschaal stellen", "riskeren, aan groot gevaar blootstellen", "v", 1, "De brandweerman durfde zijn eigen leven ___ om het meisje te redden.", "Wie te hard fietst in het donker, kan zijn gezondheid ___.", "De verzetsstrijders moesten hun vrijheid ___ om onderduikers te helpen."],
+["in de waagschaal stellen", "riskeren, aan groot gevaar blootstellen", "v", 1, "De brandweerman wilde zijn eigen leven ___ om het meisje te redden.", "Wie te hard fietst in het donker, kan zijn gezondheid ___.", "De verzetsstrijders moesten hun vrijheid ___ om onderduikers te helpen."],
 ["nastreven", "iets proberen te bereiken", "v", 1, "Malala bleef haar droom ___: onderwijs voor alle meisjes.", "Je moet een doel ___, ook als het een tijdje niet lukt.", "Elke sporter wil een gouden medaille ___."],
 ["nobel", "met goede en eerlijke bedoelingen", "a", 1, "Het is ___ dat je je zakgeld aan het dierenasiel geeft.", "De ridder had een ___ doel: hij wilde de armen beschermen.", "Eerlijk toegeven dat je fout zat, is heel ___."],
 ["onbaatzuchtig", "niet uit op eigen voordeel", "a", 1, "Ze hielp de oude buurman ___, zonder er ook maar iets voor terug te vragen.", "Een vrijwilliger in het buurthuis werkt ___: hij krijgt er niets voor.", "Het was ___ van Jesse om zijn prijs te delen met de hele klas."],
@@ -719,7 +724,7 @@ var BLOCKS=[
 ["stoïcijns", "onverstoorbaar", "a", 1, "Terwijl iedereen gilde in de achtbaan, keek Bas ___ voor zich uit.", "De wachter van het paleis bleef ___ staan, hoe gek de toeristen ook deden.", "Ze onderging de prik ___, zonder één spier te vertrekken."],
 ["triomferen", "een overwinning behalen", "v", 1, "Na een spannende finale mocht onze klas ___ bij het voetbaltoernooi.", "In het sprookje zal het goede altijd ___ over het kwade.", "De underdog wist toch te ___ over de wereldkampioen."],
 ["welgemeend", "oprecht, eerlijk", "a", 1, "Na de ruzie waren de excuses van Ilse ___: ze had echt spijt.", "Het was een ___ compliment: hij vond je tekening echt prachtig.", "De redder kreeg een ___ bedankje van de familie."],
-["zich opofferen", "je beschikbaar stellen om iets te doen dat goed of nuttig is en dat niemand anders wil doen", "v", 1, "Niemand wilde de vieze bak schoonmaken, dus moest iemand ___.", "Bij de schoolmusical wilde Tom ___ om de achterkant van het paard te spelen.", "Een goede leider durft ___ voor de groep."],
+["zich opofferen", "je beschikbaar stellen om iets te doen dat goed of nuttig is en dat niemand anders wil doen", "v", 1, "Niemand wilde de vieze bak schoonmaken, dus moest iemand ___.", "Bij de schoolmusical wilde Tom ___ om de achterkant van het paard te spelen.", "Een goede leider moet soms ___ voor de groep."],
 ["zodanig", "in die mate, op zo'n manier", "a", 1, "Het stormde ___ dat de wedstrijd werd afgelast.", "Hij was ___ moe dat hij in de bus in slaap viel.", "De brug was ___ beschadigd dat niemand er meer over mocht."],
 ["adoreren", "heel erg bewonderen, aanbidden", "v", 2, "Mijn zusje lijkt haar favoriete zangeres te ___: haar kamer hangt vol posters.", "Fans kunnen een voetballer ___ alsof hij perfect is.", "Kleine kinderen kunnen hun grote broer ___."],
 ["geducht", "waar je ontzag voor hebt, die je vreest", "a", 2, "De tegenstander was ___: hij had dit seizoen nog geen wedstrijd verloren.", "Het leger van Napoleon was ___: andere landen waren er bang voor.", "In de oceaan is de haai ___: veel vissen zwemmen voor hem weg."],
@@ -759,32 +764,32 @@ var BLOCKS=[
 ["de dialoog", "een gesprek of overleg tussen twee mensen of groepen", "n", 1, "De burgemeester ging ___ aan met de buurtbewoners over het nieuwe park.", "In ___ tussen de twee klassen werd de ruzie uitgepraat.", "Een toneelstuk bestaat vaak uit ___ tussen twee personages."],
 ["discussiëren", "met elkaar van gedachten wisselen, verschillende standpunten bespreken", "v", 1, "In de kring mochten we ___ over de vraag of huiswerk zinvol is.", "Mijn ouders kunnen uren ___ over politiek.", "Het is leuk om te ___ als iedereen naar elkaar luistert."],
 ["doordraven", "steeds maar over iets blijven redeneren", "v", 1, "Als Sanne eenmaal begint over paarden, kan ze eindeloos ___.", "Laat hem niet ___; we hebben maar tien minuten voor de vergadering.", "De verkoper bleef maar ___ over zijn telefoons."],
-["de ergernis", "iets waar je je aan ergert, de irritatie", "n", 1, "Tot ___ van de buren blafte de hond de hele nacht.", "Afval op straat is ___ waar de hele buurt over klaagt.", "Met ___ keek de juf naar de rommel op de tafels."],
+["de ergernis", "iets waar je je aan ergert, de irritatie", "n", 1, "Een hond die de hele nacht blaft: dat was ___ van alle buren.", "Afval op straat is ___ waar de hele buurt over klaagt.", "Op het gezicht van de juf zag je ___ over de rommel op de tafels."],
 ["hilarisch", "heel erg grappig", "a", 1, "De film was zo ___ dat we bijna van onze stoel vielen.", "Het filmpje van de vallende kat was zo ___ dat het miljoenen keren werd bekeken.", "De meester vertelde een ___ verhaal over zijn eerste schooldag."],
 ["in tegenstelling tot", "het tegenovergestelde van", "a", 1, "Ik houd ___ mijn broer helemaal niet van spruitjes.", "Lisa is rustig, ___ haar drukke tweelingzus.", "Dit jaar won onze klas het toernooi, ___ vorig jaar."],
 ["kortom", "kort gezegd, samenvattend", "a", 1, "Het is goedkoop, gezond en snel klaar; ___, een perfect ontbijt.", "Ze traint elke dag en eet gezond: ___, ze is echt een topsporter.", "Iedereen was ziek en het regende; ___, het feest ging niet door."],
 ["kritiek geven", "een oordeel geven over iets of iemand, positief of negatief", "v", 1, "Na de presentatie mocht de klas ___ op de spreekbeurt.", "Het is knap als je op een vriendelijke manier kunt ___.", "De jury moest ___ op elk optreden in de talentenjacht."],
-["een mening onderbouwen", "argumenten geven bij een standpunt", "v", 1, "In een betoog moet je ___ met feiten en voorbeelden.", "Wie wil overtuigen, moet ___ en niet alleen roepen dat hij gelijk heeft.", "Het is lastig om ___ als je er weinig van weet."],
+["een mening onderbouwen", "argumenten geven bij een standpunt", "v", 1, "In een betoog moet je ___ met feiten en voorbeelden.", "Wie wil overtuigen, moet ___ en niet alleen roepen dat hij gelijk heeft.", "Je kunt niet goed ___ als je weinig over het onderwerp weet."],
 ["niet op je mondje gevallen zijn", "niet verlegen zijn, zeggen waar het op staat", "v", 1, "Om bij een debat te winnen, moet je ___.", "Als voorzitter van de leerlingenraad moet je wel ___.", "Een goede verslaggever durft alles te vragen; je moet echt ___."],
 ["ongenuanceerd", "iets zeggen zonder rekening te houden met de verschillende kanten ervan", "a", 1, "De uitspraak 'alle jongeren zijn lui' is ___.", "Op internet reageren mensen vaak ___ en snel.", "Zijn mening was ___: hij keek maar naar één kant van het verhaal."],
 ["het standpunt", "het uitgangspunt waardoor je mening bepaald wordt", "n", 1, "Bij het debat was ___ van Noor dat elk kind een huisdier moet mogen hebben.", "Bij een debat kies je ___ en verdedig je dat met argumenten.", "De wethouder veranderde ___ na het gesprek met de buurt."],
 ["het tegenargument", "een argument dat je tegen een mening of standpunt inbrengt", "n", 1, "Slecht voor je tanden is ___ dat de juf gaf tegen snoep op school.", "Bedenk bij je betoog ook ___ en weerleg dat.", "Op elk argument van Tim had Noa ___ klaar."],
 ["tolerant", "met een open houding tegenover andere gewoontes of denkbeelden dan de jouwe", "a", 1, "Onze klas is ___: iedereen mag zijn wie hij is.", "Nederland staat bekend als een ___ land.", "Je moet ___ zijn tegenover mensen met een ander geloof."],
-["voor je mening uitkomen", "duidelijk laten weten hoe je ergens over denkt", "v", 1, "Het is moedig om ___, ook als de rest van de groep het anders ziet.", "In de leerlingenraad leer je ___.", "Je moet ___, maar ook naar anderen luisteren."],
+["voor je mening uitkomen", "duidelijk laten weten hoe je ergens over denkt", "v", 1, "Wie moedig is, zal ___, ook als de rest van de groep het anders ziet.", "In de leerlingenraad leer je ___.", "Je moet ___, maar ook naar anderen luisteren."],
 ["vrijheid van meningsuiting", "de vrijheid om alles te kunnen zeggen, schrijven, lezen en publiceren", "n", 1, "Dankzij ___ mag een krant kritiek hebben op de regering.", "In sommige landen is er geen ___ en kun je in de gevangenis belanden om een grap.", "In de Grondwet staat ___, maar je mag niet zomaar iemand beledigen."],
 ["agressief", "gauw geweld gebruikend, klaar om aan te vallen", "a", 2, "De hond werd ___ en begon te grommen toen iemand zijn bal pakte.", "Als je ___ reageert, wordt een ruzie alleen maar groter.", "Na de verloren wedstrijd gedroegen sommige supporters zich ___."],
-["de bedoeling achterhalen", "het doel of de betekenis ontdekken", "v", 2, "Lees de tekst goed, dan kun je ___ van de schrijver.", "Het was lastig om ___ van het vage bericht.", "Door door te vragen kon de juf ___ van zijn grap."],
+["de bedoeling achterhalen", "het doel of de betekenis ontdekken", "v", 2, "Lees de tekst goed, dan kun je ___ van de schrijver.", "Niemand kon ___ van het vage bericht.", "Door door te vragen kon de juf ___ van zijn grap."],
 ["beledigend", "kwetsend", "a", 2, "Schelden over iemands uiterlijk is ___.", "De opmerking over haar kleren was ___ en maakte haar verdrietig.", "De voetballer kreeg een rode kaart, want zijn gebaar was ___."],
 ["de conclusie", "eindoordeel, dat wat je uiteindelijk ergens van vindt", "n", 2, "Na alle argumenten kwam de klas tot ___ dat er een fietsenrek moest komen.", "Aan het eind van een betoog schrijf je ___.", "Trek niet te snel ___ voordat je alle kanten hebt gehoord."],
-["de confrontatie aangaan", "een stevig gesprek voeren om iets te bereiken bij de ander", "v", 2, "Isa durfde ___ met de jongen die steeds haar spullen afpakte.", "Soms moet je ___ om een probleem op te lossen.", "Hij wilde liever niet ___, dus zei hij niets."],
+["de confrontatie aangaan", "een stevig gesprek voeren om iets te bereiken bij de ander", "v", 2, "Isa wilde ___ met de jongen die steeds haar spullen afpakte.", "Soms moet je ___ om een probleem op te lossen.", "Hij wilde liever niet ___, dus zei hij niets."],
 ["dankzij", "door", "a", 2, "De spreekbeurt is goed gelukt ___ jouw hulp.", "De actie was een succes ___ alle kinderen die meededen.", "We kwamen op tijd ___ de snelle bus."],
 ["diverse", "verschillende", "a", 2, "In de klas hebben we ___ meningen over huiswerk.", "De juf liet ___ filmpjes zien over het onderwerp.", "Er kwamen ___ argumenten op tafel tijdens het debat."],
 ["eromheen draaien", "niet ronduit zeggen wat je denkt", "v", 2, "Je moet niet ___; zeg gewoon wat er aan de hand is.", "Mijn broertje kan ___ als hij iets kapot heeft gemaakt.", "De politicus bleef ___ en gaf geen echt antwoord."],
 ["fatsoenlijk", "netjes, goed opgevoed", "a", 2, "Ook als je boos bent, kun je ___ blijven praten.", "Een ___ mens laat een oudere dame voorgaan.", "Het is niet ___ om iemand uit te lachen."],
-["formuleren", "iets onder woorden brengen", "v", 2, "Probeer je vraag duidelijk te ___, zodat iedereen hem begrijpt.", "Het was moeilijk om ___ wat ik precies voelde.", "Voor het debat moest elk team een standpunt ___."],
+["formuleren", "iets onder woorden brengen", "v", 2, "Probeer je vraag duidelijk te ___, zodat iedereen hem begrijpt.", "Ik kon niet goed ___ wat ik precies voelde.", "Voor het debat moest elk team een standpunt ___."],
 ["frustreren", "dwarszitten", "v", 2, "Het kan je ___ als niemand naar je mening luistert.", "Steeds verliezen kan een speler flink ___.", "Die trage computer kan me echt ___."],
 ["invloed uitoefenen", "je macht gebruiken om iets te veranderen", "v", 2, "Met een petitie kun je ___ op de gemeente.", "Influencers kunnen ___ op wat kinderen willen kopen.", "De leerlingenraad wil ___ op de regels van het schoolplein."],
-["onrecht aandoen", "oneerlijk behandelen", "v", 2, "Je moet iemand geen ___ door hem de schuld te geven zonder bewijs.", "De scheidsrechter leek ons team ___ met die strafschop.", "Wie roddelt, kan een ander ___."],
+["onrecht aandoen", "oneerlijk behandelen", "v", 2, "Je moet iemand geen ___ door hem de schuld te geven zonder bewijs.", "De scheidsrechter zou ons team ___ als hij die strafschop gaf.", "Wie roddelt, kan een ander ___."],
 ["oproepen tot", "dringend vragen", "v", 2, "De burgemeester wilde iedereen ___ rust na de rellen.", "Op de posters wilde de school ___ minder plastic gebruik.", "De actievoerders gingen ___ actie tegen het kappen van de bomen."],
 ["protesteren", "laten merken dat je het ergens niet mee eens bent, je tegen iets verzetten", "v", 2, "Duizenden jongeren gingen op het plein ___ voor een beter klimaat.", "De kinderen wilden ___ tegen het sluiten van het zwembad.", "Je mag ___, maar wel zonder geweld."],
 ["respectvol", "met waardering of eerbied", "a", 2, "Ook als je het oneens bent, kun je ___ reageren.", "Het museum ging ___ om met de spullen uit de oorlog.", "Luister ___ naar elkaar tijdens de kringgesprekken."],
@@ -809,7 +814,7 @@ var BLOCKS=[
 ["bingen", "meerdere afleveringen van een serie kijken of een paar films achter elkaar kijken", "v", 1, "In de vakantie wilde Mees de hele nieuwe serie ___ op één dag.", "Als je tot diep in de nacht gaat ___, ben je de volgende dag moe.", "Mijn zus kan een heel weekend films ___."],
 ["de correspondent", "iemand die vanaf een bepaalde plek nieuws doorgeeft aan een krant of een nieuwsprogramma", "n", 1, "Vanuit Washington vertelde ___ in het journaal wat de president had gezegd.", "Voor de krant maakte ___ in Afrika een reportage over de droogte.", "De krant stuurde ___ naar het rampgebied om verslag te doen."],
 ["de desinformatie", "misleidende informatie die met kwade bedoelingen wordt verspreid", "n", 1, "Het nepaccount verspreidde expres ___ om mensen bang te maken voor de verkiezingen.", "Bij ___ weet de afzender heel goed dat het niet klopt.", "Tijdens een oorlog gebruiken landen ___ om de vijand in verwarring te brengen."],
-["het entertainment", "iets wat bedoeld is om mensen te vermaken", "n", 1, "In het pretpark is ___ voor jong en oud.", "Gamen en series kijken zijn vormen van ___.", "De goochelaar zorgde voor ___ op het feest."],
+["het entertainment", "iets wat bedoeld is om mensen te vermaken", "n", 1, "Clowns en muzikanten zorgen in het pretpark voor ___.", "Gamen en series kijken zijn vormen van ___.", "De goochelaar zorgde voor ___ op het feest."],
 ["interactief", "er is een wisselwerking tussen het medium en de gebruiker", "a", 1, "Het digibord is ___: je kunt erop tikken en dingen verschuiven.", "Het museum is ___: je mag zelf knoppen indrukken en proefjes doen.", "Een game is ___, want wat jij doet bepaalt wat er gebeurt."],
 ["lanceren", "de wereld in sturen, aan het publiek bekendmaken", "v", 1, "Het bedrijf gaat volgende week een nieuwe telefoon ___.", "De zangeres wilde haar nieuwe nummer ___ op de radio.", "Met een groot feest wilde de school de nieuwe website ___."],
 ["lief en leed delen", "alle leuke en droevige dingen met elkaar beleven", "v", 1, "In onze straat blijven de buren al jaren ___; ze helpen elkaar altijd.", "Echte vrienden blijven ___, ook als het even moeilijk gaat.", "In de appgroep van de familie wil oma ___ met iedereen."],
@@ -830,7 +835,7 @@ var BLOCKS=[
 ["de complottheorie", "de overtuiging dat een gebeurtenis het gevolg is van een geheim plan", "n", 2, "Volgens ___ is de maanlanding opgenomen in een filmstudio.", "Op internet circuleert ___ dat de regering iets geheimhoudt over het weer.", "Hij gelooft in ___ dat beroemdheden eigenlijk robots zijn."],
 ["curieus", "heel vreemd, heel merkwaardig", "a", 2, "Het was ___ dat de video tegelijk op honderd accounts verscheen.", "In het rariteitenkabinet lag een ___ voorwerp: een mes met twaalf lemmetjes.", "Wat een ___ verhaal: een hond die de bus naar school neemt!"],
 ["deepfake", "digitaal bewerkt met AI; een deepfake foto is een digitaal bewerkte foto die net echt lijkt", "n", 2, "Het filmpje van de premier die rapte, was een ___ die met AI was gemaakt.", "Met een ___ kun je iemand dingen laten zeggen die hij nooit heeft gezegd.", "De foto leek echt, maar het bleek een ___."],
-["ergens op bedacht zijn", "erop voorbereid zijn dat er iets (vervelends) kan gebeuren", "v", 2, "Als je online speelt, moet je ___ dat niet iedereen is wie hij zegt.", "Bij vreemde berichten moet je ___ dat het oplichting kan zijn.", "Fietsers moeten ___ dat een autodeur ineens open kan gaan."],
+["ergens op bedacht zijn", "erop voorbereid zijn dat er iets (vervelends) kan gebeuren", "v", 2, "Je kunt beter ___ dan verrast worden: controleer dus wie je online een bericht stuurt.", "Wil je ___, zoals op oplichting, bekijk dan elke link eerst goed.", "Een keeper moet altijd ___: de bal kan van alle kanten komen."],
 ["factchecken", "nagaan of beweringen kloppen", "v", 2, "Voordat de krant het artikel plaatst, moet de redactie alles ___.", "Je kunt een bericht ___ door te kijken of betrouwbare sites hetzelfde zeggen.", "Na het debat gingen journalisten de uitspraken van de politici ___."],
 ["goedgelovig", "als je snel denkt dat wat anderen zeggen klopt", "a", 2, "Mijn broertje is ___: hij dacht echt dat je van wortels in het donker kunt zien.", "Oplichters hopen dat je ___ bent en alles gelooft.", "Wees niet zo ___: niet alles wat online staat, is waar."],
 ["liken", "online laten weten dat je iets leuk of goed vindt", "v", 2, "Duizenden mensen gingen de foto van de babypanda ___.", "Je hoeft niet elk filmpje te ___ om het leuk te vinden.", "Hij vroeg al zijn vrienden om zijn nieuwe video te ___."],
@@ -892,7 +897,7 @@ var BLOCKS=[
 ["ronselen", "iemand overhalen om iets te doen, soms door middel van bedrog", "v", 2, "De piraten kwamen in de haven matrozen ___ voor hun schip.", "De bende probeerde kinderen te ___ om voor hen te stelen.", "Het leger ging vroeger jongens ___ met beloftes van rijkdom."],
 ["de setting", "de omstandigheden waaronder iets gebeurt", "n", 2, "In dit verhaal is ___ een spookachtig kasteel in de winter.", "Bij dit avonturenboek is ___ een verlaten eiland midden in de oceaan.", "De schrijver koos een school als ___ voor zijn verhaal."],
 ["de verhaallijn", "begin, verloop en einde van een verhaal", "n", 2, "In de film was ___ zo ingewikkeld dat ik het einde niet snapte.", "Voordat je gaat schrijven, bedenk je eerst ___.", "In deel twee loopt ___ verder waar deel één ophield."],
-["zich ontfermen over", "voor iets of iemand zorgen", "v", 2, "De oude vrouw wilde ___ het verdwaalde katje.", "In het verhaal gaat de juf ___ het weesmeisje.", "Een buurman bood aan ___ de planten tijdens de vakantie."],
+["zich ontfermen over", "voor iets of iemand zorgen", "v", 2, "De oude vrouw wilde ___ het verdwaalde katje.", "In het verhaal gaat de juf ___ het weesmeisje.", "Een buurman zal tijdens de vakantie ___ de planten."],
 ["zijn toevlucht zoeken bij", "bescherming zoeken bij iets of iemand", "v", 2, "Toen het onweerde, wilde het jongetje ___ zijn grote zus.", "De vluchteling moest ___ vrienden in een ander land.", "De hoofdpersoon ging ___ de wijze kluizenaar in het bos."]
  ],
  paren:[[34, 35], [30, 32], [22, 19], [12, 4], [16, 10], [33, 18], [36, 26], [37, 33], [2, 7], [3, 35], [15, 2], [23, 34], [20, 17], [21, 6], [0, 4], [11, 32], [9, 4], [29, 39], [38, 31], [27, 5]],
@@ -910,8 +915,8 @@ var BLOCKS=[
 ["afleggen", "tot het einde volgen", "v", 1, "De wielrenners moeten vandaag tweehonderd kilometer ___.", "Bij de avondvierdaagse moet je elke avond tien kilometer ___.", "De marathonloper wilde het hele parcours ___ zonder te stoppen."],
 ["gepast", "zoals het hoort, precies goed", "a", 1, "In de woonwijk is dertig kilometer per uur ___.", "Bij een begrafenis is felgekleurde kleding niet ___.", "Ze gaf een ___ antwoord: niet te kort en niet te lang."],
 ["gestroomlijnd", "met vloeiende lijnen, waardoor je minder weerstand van lucht of water hebt", "a", 1, "Een dolfijn heeft een ___ lichaam en glijdt daardoor snel door het water.", "De helm van de wielrenner is ___: hij lijkt wel een druppel.", "De neus van de hogesnelheidstrein is ___."],
-["het hek is van de dam", "alle grenzen worden overschreden", "v", 1, "Zodra de juf de klas uitloopt, ___ en rent iedereen rond.", "Op het laatste schoolfeest ___: er werd met taart gegooid.", "Als de ouders weg zijn, ___ en eten de kinderen alleen nog chips."],
-["iemand het nakijken geven", "iemand achter je laten, beter zijn dan iemand anders", "v", 1, "Met een sterke eindsprint kon ze in de laatste bocht ___.", "Op zijn nieuwe racefiets wilde Jip in de wedstrijd ___.", "De kleine kart bleek snel genoeg om ___."],
+["het hek is van de dam", "alle grenzen worden overschreden", "v", 1, "De juf loopt even de klas uit en ja hoor, ___: iedereen rent rond.", "Eerst gooide één kind met taart, toen iedereen: ___!", "De ouders zijn een weekend weg en ___: de kinderen eten alleen nog chips."],
+["iemand het nakijken geven", "iemand achter je laten, beter zijn dan iemand anders", "v", 1, "Met een sterke eindsprint kon ze in de laatste bocht ___.", "Op zijn nieuwe racefiets wilde Jip in de wedstrijd ___.", "Met zijn kleine, snelle kart kan Tijn in elke bocht ___."],
 ["ontzaglijk", "heel erg, heel veel, heel groot", "a", 1, "Een raket gaat ___ snel: duizenden kilometers per uur.", "Er stond een ___ lange file op de snelweg.", "De piloot had ___ veel ervaring met snelle vliegtuigen."],
 ["rondtollen", "op één plaats blijven ronddraaien", "v", 1, "Na de klap zag je de auto ___ op het natte wegdek.", "De kunstschaatsster kon wel twintig keer ___ zonder om te vallen.", "Een tol blijft lang ___ op de gladde tafel."],
 ["het slakkengangetje", "een heel laag tempo, heel traag", "n", 1, "In de file reden we met ___ naar huis.", "Opa wandelt in ___ door het park, want hij heeft alle tijd.", "Met ___ kom je nooit op tijd op school."],
@@ -931,7 +936,7 @@ var BLOCKS=[
 ["buiten beschouwing laten", "iets niet laten meetellen", "v", 2, "De jury moest de tijd van de gevallen renner ___.", "Als we de valse start ___, won Emma de race.", "Bij het gemiddelde mag je die ene mislukte meting ___."],
 ["de classificatie", "de indeling in klassen of groepen", "n", 2, "In ___ van de Tour de France staat hij op de derde plaats.", "Volgens ___ van dieren hoort een walvis bij de zoogdieren.", "De scheidsrechter maakte ___ per leeftijd."],
 ["flitsen", "heel snel bewegen, voorbijschieten", "v", 2, "Je zag de raceauto's langs de tribune ___.", "De bliksem leek door de lucht te ___.", "De vissen schoten weg en je zag ze tussen de stenen ___."],
-["de geluidsbarrière", "het punt waarop je sneller gaat dan de snelheid van het geluid", "n", 2, "Toen de straaljager door ___ ging, hoorde je een harde knal.", "In 1947 doorbrak een piloot voor het eerst ___.", "Een kogel kan sneller gaan dan ___."],
+["de geluidsbarrière", "het punt waarop je sneller gaat dan de snelheid van het geluid", "n", 2, "Toen de straaljager door ___ ging, hoorde je een harde knal.", "In 1947 doorbrak een piloot voor het eerst ___.", "Sommige vliegtuigen kunnen door ___ heen vliegen."],
 ["ongetwijfeld", "vast en zeker", "a", 2, "Met deze snelle schaatsen wint ze ___ een medaille.", "Hij komt ___ te laat, want hij is altijd laat.", "Dat record wordt ___ ooit verbroken."],
 ["op gang brengen", "ervoor zorgen dat iets of iemand meer snelheid krijgt", "v", 2, "Met een duw kun je de zware kar ___.", "Je moet de oude stoomtrein langzaam ___.", "Met een paar flinke trappers kun je de fiets ___."],
 ["opvoeren", "de snelheid verhogen", "v", 2, "Het is verboden om een brommer te ___ zodat hij harder kan.", "De coureur wilde het tempo nog verder ___.", "Ze ging na de helft van de race het tempo ___."],
@@ -943,8 +948,8 @@ var BLOCKS=[
 ["toereikend", "genoeg, voldoende", "a", 2, "Haar snelheid was niet ___ om de wereldkampioen in te halen.", "Is je zakgeld ___ voor een nieuwe fiets?", "Er was ___ tijd om alles af te maken."],
 ["verbluffend", "verbazingwekkend", "a", 2, "Met een ___ snelle tijd verbrak hij het wereldrecord.", "De truc van de goochelaar was ___.", "Het is ___ hoe snel een kolibrie met zijn vleugels slaat."],
 ["verpulveren", "met een groot verschil verslaan, veel beter zijn dan", "v", 2, "Ze wilde het oude record ___ met wel tien seconden.", "Het sterke team ging de tegenstander ___: het werd 9-0.", "Met zijn nieuwe auto kon de coureur alle rondetijden ___."],
-["voortstuwen", "naar voren duwen, meestal door een motor", "v", 2, "Een schroef onder de boot kan het schip ___.", "Raketmotoren moeten de raket de ruimte in ___.", "Met grote slagen wist de roeier zijn boot ___."],
-["zich storten", "je naar beneden laten vallen", "v", 2, "De skiër durfde ___ van de steilste helling.", "Een valk kan ___ op zijn prooi met meer dan driehonderd kilometer per uur.", "Bij het bungeejumpen moet je ___ van een hoge brug."]
+["voortstuwen", "naar voren duwen, meestal door een motor", "v", 2, "Een schroef onder de boot kan het schip ___.", "Raketmotoren moeten de raket de ruimte in ___.", "Met grote slagen kon de roeier zijn boot ___."],
+["zich storten", "je naar beneden laten vallen", "v", 2, "De skiër wilde ___ van de steilste helling.", "Een valk kan ___ op zijn prooi met meer dan driehonderd kilometer per uur.", "Bij het bungeejumpen moet je ___ van een hoge brug."]
  ],
  paren:[[11, 34], [14, 26], [9, 10], [25, 33], [12, 8], [20, 27], [22, 20], [1, 36], [6, 37], [13, 30], [15, 14], [32, 4], [16, 35], [3, 35], [2, 38], [31, 39]],
  skip:{0:[29],1:[36],3:[35],6:[37],7:[20, 36],10:[34],11:[17, 33],17:[19, 25, 33],19:[17, 25, 33],20:[27],25:[17, 19],27:[20],28:[29, 38],29:[0, 28],33:[11, 17, 19],34:[10],35:[3],36:[1, 7],37:[6],38:[28]},
@@ -1241,6 +1246,7 @@ function bandFx(n){if(!boat||(window.matchMedia&&window.matchMedia("(prefers-red
   function fx(c,css,t){var d=document.createElement("div");d.className="bfx "+c;d.style.cssText=css;if(t)d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove();},1300);}
   for(var i=0;i<14;i++){var a=Math.PI*2*i/14+Math.random()*.5,s=26+Math.random()*34;fx("bspark","left:"+x+"px;top:"+y+"px;--c:"+kl[i%3]+";--dx:"+(Math.cos(a)*s).toFixed(0)+"px;--dy:"+(Math.sin(a)*s).toFixed(0)+"px");}
   fx("bplus","left:"+x+"px;top:"+(r.top-6)+"px","+"+n+(n===1?" woord":" woorden"));
+  var bp=document.body.lastElementChild,bw=bp.offsetWidth/2+8;bp.style.left=Math.max(bw,Math.min(window.innerWidth-bw,x))+"px";
   hop(boat);if(rivDone){rivDone.classList.remove("glans");void rivDone.getBoundingClientRect();rivDone.classList.add("glans");}}
 function updateRiver(){
   var st=stats(pool());
@@ -1666,7 +1672,7 @@ function leerkracht(){
    +'<section class="lk-blok lk-themas"><h3>Thema\u2019s voor de leerlingen</h3><p class="note">Vink aan welke thema\u2019s de leerlingen zien. De rest blijft dicht.</p><div class="lk-stappen">'
    +BLOCKS.map(function(b){var aan=!Array.isArray(f.open)||!f.open.length||f.open.indexOf(b.id)>=0;return '<label class="check"><input type="checkbox" id="lk-t-'+b.id+'"'+(aan?' checked':'')+'> '+esc(b.naam)+'</label>';}).join("")+'</div>'
    +'<div class="lk-chips"><button class="link" data-a="lkthema" data-v="alle">Alles aan</button><button class="link" data-a="lkthema" data-v="geen">Alles uit</button></div></section>'
-   +'<section class="lk-blok"><h3>Thema en week</h3><p class="note">Kies wat de leerlingen deze week oefenen.</p><select class="lk-sel" id="lk-act"><option value="">Leerlingen kiezen zelf</option>'
+   +'<section class="lk-blok"><h3>Thema en week</h3><p class="note">Kies wat de leerlingen deze week oefenen.</p><select class="lk-sel" id="lk-act" aria-label="Thema en week"><option value="">Leerlingen kiezen zelf</option>'
    +BLOCKS.map(function(b){return [["w1","week 1"],["w2","week 2"],["all","alle woorden"]].map(function(x){var v=b.id+":"+x[0];return '<option value="'+v+'"'+(f.actief===v?' selected':'')+'>'+esc(b.naam)+' · '+x[1]+'</option>';}).join("");}).join("")
    +'</select></section></div>'
    +'<div class="row"><button class="btn btn-primary" data-a="lksave"'+(LKBEZIG?' disabled':'')+'>Opslaan voor alle iPads</button></div><p class="lk-meld" aria-live="polite">'+esc(LKMELD)+'</p></div>';
@@ -1789,6 +1795,12 @@ function raceBoats(){
     if(len)var gg=geo("race",B.kind),gap=gg.gap||13;moveTok(el("rb"+p),path,len,Math.min(1,G.sc[p]/G.n),gg,p?9:-5,p?-gap:gap);
   });
 }
+/* Letters in de race zo groot mogelijk, zonder dat een vraag of antwoord buiten het vak valt. */
+function rPas(){if(!raceEl)return;var ps=raceEl.querySelectorAll(".rp");if(!ps.length)return;
+  var k=Math.max(1,Math.min(1.9,ps[0].clientWidth/440,window.innerHeight/600));
+  function vol(){return [].some.call(ps,function(p){return p.scrollHeight>p.clientHeight+1||[].some.call(p.querySelectorAll(".ro"),function(b){return b.scrollHeight>b.clientHeight+2||b.scrollWidth>b.clientWidth+2;});});}
+  for(;;){raceEl.style.setProperty("--k",k.toFixed(2));if(k<=.8||!vol())return;k-=.06;}}
+window.addEventListener("resize",rPas);
 function raceNext(){
   if(!G)return;
   var w=G.queue.shift();if(!G.queue.length)G.queue=shuffle(pool().filter(function(x){return x!==w;}));
@@ -1801,6 +1813,7 @@ function raceNext(){
     el("ro"+p).innerHTML=shuffle([0,1,2,3]).map(function(k){return '<button class="ro" data-p="'+p+'" data-o="'+k+'">'+esc(dir==="wm"?opts[k].m:opts[k].w)+'</button>';}).join("");
     el("rm"+p).textContent="";el("rp"+p).classList.remove("rp-out");
   });
+  rPas();
   /* Even wachten voor de knoppen werken: zo telt een vinger die nog aan het tikken was niet mee. */
   G.timer=setTimeout(function(){if(G){G.open=true;raceEl.classList.add("race-open");}},700);
 }
@@ -1836,7 +1849,7 @@ function raceResolve(win){
       :win===p?"Goed! "+B.verder
       :G.locked[p]?B.teams[win]+" had het goed.":B.teams[win]+" was sneller.";
   });
-  raceBoats();if(win>=0){hop(el("rb"+win));rKlas(el("rp"+win),"rp-win",1000);rPlus(win);setTimeout(function(){rVonk(win);},450);
+  rPas();raceBoats();if(win>=0){hop(el("rb"+win));rKlas(el("rp"+win),"rp-win",1000);rPlus(win);setTimeout(function(){rVonk(win);},450);
     var ld=G.sc[0]>G.sc[1]?1:G.sc[1]>G.sc[0]?2:0, nu=win+1;
     if(G.sc[win]>=G.n){}
     else if(G.sc[win]===G.n-1)rBan("Nog één voor "+B.teams[win]+"!",RCOL[win]==="#F4B942"?"#B9800F":"#C4513A");
@@ -1875,7 +1888,7 @@ stage.addEventListener("click",function(e){
   else if(a==="lkmin"){LKFORM=lkLeesForm();LKFORM.min=Number(v);leerkracht();}
   else if(a==="lksave"){var o=lkLeesForm();
     if(ORDER.every(function(k){return o.uit[k];})){LKMELD="Laat minstens één stap aan staan.";LKFORM=o;leerkracht();return;}
-    if(!o.actief&&BLOCKS.every(function(b){var c=el("lk-t-"+b.id);return c&&!c.checked;})){LKMELD="Zet minstens één thema open.";LKFORM=o;leerkracht();return;}
+    if(!o.actief&&BLOCKS.every(function(b){var c=el("lk-t-"+b.id);return c&&!c.checked;})){LKMELD="";var lm=document.querySelector(".lk-meld");if(lm)lm.textContent="Zet minstens één thema open.";return;}
     LKBEZIG=true;LKFORM=o;LKMELD="Opslaan…";leerkracht();
     window.twFB.bewaar(o).then(function(){LKBEZIG=false;LKMELD="Opgeslagen. De iPads krijgen dit zodra ze Taalwoorden openen.";window.twInst(o);leerkracht();},
       function(e){LKBEZIG=false;LKMELD=lkFout(e);leerkracht();});}
